@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio on ECS</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrapper">
+        <p class="eyebrow">Deploying on ECS EC2</p>
+        <h1>Hi, I'm Running on a Capacity Provider</h1>
+        <p>
+          This static site lives on an ECS service backed by Auto Scaling groups,
+          managed via Terraform and delivered through an Application Load
+          Balancer with HTTPS termination.
+        </p>
+        <div class="cta">
+          <a class="button" href="#principles">Architecture</a>
+          <a class="button ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="principles" class="panel">
+        <div class="wrapper cols-2">
+          <article>
+            <h2>Operational Guarantees</h2>
+            <ul>
+              <li>Blue/green friendly Docker image hosted in ECR.</li>
+              <li>EC2-backed capacity with managed scaling providers.</li>
+              <li>ALB health checks surface instance readiness.</li>
+              <li>SSM Session Manager keeps SSH keys out.</li>
+            </ul>
+          </article>
+          <article>
+            <h2>Security Posture</h2>
+            <ul>
+              <li>Strict security groups (443/80 on ALB only).</li>
+              <li>IMDSv2 enforced via the Launch Template.</li>
+              <li>Secrets isolated in SSM Parameter Store.</li>
+              <li>HTTPS with ACM validated by Route 53.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <section class="panel dark">
+        <div class="wrapper">
+          <h2>Delivery Workflow</h2>
+          <ol>
+            <li>Build the Docker image locally with `make build`.</li>
+            <li>Push to ECR using `make push`.</li>
+            <li>Roll out infrastructure via `make deploy ENV=dev`.</li>
+            <li>Validate with an HTTPS curl against the ALB DNS name.</li>
+          </ol>
+        </div>
+      </section>
+      <section id="contact" class="panel">
+        <div class="wrapper">
+          <h2>Contact</h2>
+          <p>
+            Lift-and-shift portfolios, marketing sites, and docs portals can use
+            this pattern before graduating to S3 + CloudFront or Fargate. Have
+            an idea? Send an email to
+            <a href="mailto:builder@example.com">builder@example.com</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrapper">
+        <p>© <span id="year"></span> Portfolio on ECS EC2 · Deployed with Terraform</p>
+      </div>
+    </footer>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
